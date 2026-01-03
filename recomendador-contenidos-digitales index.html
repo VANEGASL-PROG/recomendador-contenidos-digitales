@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recomendador inteligente de contenidos digitales</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background-color: #ffffff;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #999;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h2>Recomendador inteligente de contenidos digitales</h2>
+    <p>
+        Este sistema genera recomendaciones de entretenimiento según los gustos
+        seleccionados por el usuario y el tipo de público.
+    </p>
+
+    <h3>Seleccione sus gustos</h3>
+
+    <input type="checkbox" id="accion"> Acción<br>
+    <input type="checkbox" id="ciencia"> Ciencia ficción<br>
+    <input type="checkbox" id="comedia"> Comedia<br>
+    <input type="checkbox" id="drama"> Drama<br>
+    <input type="checkbox" id="terror"> Terror<br>
+    <input type="checkbox" id="romance"> Romance<br><br>
+
+    <p>Tipo de contenido preferido:</p>
+    <select id="tipo">
+        <option value="normal">Sin preferencia</option>
+        <option value="clasicos">Clásicos</option>
+        <option value="modernos">Modernos</option>
+    </select><br><br>
+
+    <p>Tipo de público:</p>
+    <select id="publico">
+        <option value="general">General</option>
+        <option value="infantil">Infantil</option>
+        <option value="juvenil">Juvenil</option>
+        <option value="adulto">Adulto</option>
+    </select><br><br>
+
+    <button onclick="recomendar()">Obtener recomendación</button>
+
+    <p id="resultado">Esperando selección...</p>
+
+    <h3>Resumen de la selección</h3>
+
+    <table>
+        <tr>
+            <th>Géneros seleccionados</th>
+            <th>Total de gustos</th>
+            <th>Tipo de contenido</th>
+            <th>Tipo de público</th>
+        </tr>
+        <tr>
+            <td id="generosTabla">---</td>
+            <td id="total">0</td>
+            <td id="tipoTabla">---</td>
+            <td id="publicoTabla">---</td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+    function recomendar() {
+
+        let accion = document.getElementById("accion").checked;
+        let ciencia = document.getElementById("ciencia").checked;
+        let comedia = document.getElementById("comedia").checked;
+        let drama = document.getElementById("drama").checked;
+        let terror = document.getElementById("terror").checked;
+        let romance = document.getElementById("romance").checked;
+
+        let tipo = document.getElementById("tipo").value;
+        let publico = document.getElementById("publico").value;
+
+        let contador = 0;
+        let generos = [];
+        let recomendacion = "";
+
+        // Conteo y lista de géneros
+        if (accion) { contador++; generos.push("Acción"); }
+        if (ciencia) { contador++; generos.push("Ciencia ficción"); }
+        if (comedia) { contador++; generos.push("Comedia"); }
+        if (drama) { contador++; generos.push("Drama"); }
+        if (terror) { contador++; generos.push("Terror"); }
+        if (romance) { contador++; generos.push("Romance"); }
+
+        // Lógica de recomendación
+        if (accion && ciencia) {
+            recomendacion = "Se recomiendan contenidos de acción y ciencia ficción.";
+        } else if (terror && drama) {
+            recomendacion = "Se recomiendan contenidos de terror psicológico.";
+        } else if (comedia && romance) {
+            recomendacion = "Se recomiendan contenidos de comedia romántica.";
+        } else if (accion || ciencia) {
+            recomendacion = "Se recomiendan contenidos de acción o ciencia ficción.";
+        } else if (comedia || drama) {
+            recomendacion = "Se recomiendan contenidos de comedia o drama.";
+        } else if (terror) {
+            recomendacion = "Se recomiendan contenidos de terror.";
+        } else {
+            recomendacion = "Seleccione al menos un gusto para generar una recomendación.";
+        }
+
+        // Ajustes finales
+        if (contador > 0 && tipo !== "normal") {
+            recomendacion += " Preferiblemente contenidos " + tipo + ".";
+        }
+        if (contador > 0 && publico !== "general") {
+            recomendacion += " Orientado a público " + publico + ".";
+        }
+
+        // Mostrar resultados
+        document.getElementById("resultado").innerText = recomendacion;
+        document.getElementById("generosTabla").innerText = generos.length ? generos.join(", ") : "---";
+        document.getElementById("total").innerText = contador;
+        document.getElementById("tipoTabla").innerText = tipo;
+        document.getElementById("publicoTabla").innerText = publico;
+    }
+</script>
+
+</body>
+</html>
